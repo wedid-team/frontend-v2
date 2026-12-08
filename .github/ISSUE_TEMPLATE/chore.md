@@ -1,5 +1,5 @@
 ---
-name: '개발 환경 및 설정'
+name: '[CHORE] 개발 환경 및 설정'
 about: '개발 환경 및 프로젝트 설정 변경을 제안합니다.'
 title: '[CHORE] '
 labels: ''

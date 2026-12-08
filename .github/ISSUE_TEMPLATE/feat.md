@@ -1,5 +1,5 @@
 ---
-name: '기능 및 UI'
+name: '[FEAT] 기능 및 UI'
 about: '새로운 기능과 UI 구현을 제안합니다.'
 title: '[FEAT] '
 labels: ''

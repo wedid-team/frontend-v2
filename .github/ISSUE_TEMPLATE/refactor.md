@@ -1,5 +1,5 @@
 ---
-name: '코드 구조 개선'
+name: '[REFACTOR] 코드 구조 개선'
 about: '기능 변경 없이 코드 구조를 개선합니다.'
 title: '[REFACTOR] '
 labels: ''

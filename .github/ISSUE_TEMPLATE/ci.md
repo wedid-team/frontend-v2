@@ -1,5 +1,5 @@
 ---
-name: 'CI/CD 및 자동화'
+name: '[CI] CI/CD 및 자동화'
 about: 'CI/CD 및 자동화 설정 변경을 제안합니다.'
 title: '[CI] '
 labels: ''

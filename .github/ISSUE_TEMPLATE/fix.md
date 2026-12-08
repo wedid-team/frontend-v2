@@ -1,5 +1,5 @@
 ---
-name: '버그 수정'
+name: '[FIX] 버그 수정'
 about: '오류나 버그를 보고합니다.'
 title: '[FIX] '
 labels: ''

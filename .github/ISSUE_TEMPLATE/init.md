@@ -1,5 +1,5 @@
 ---
-name: '초기 설정'
+name: '[INIT] 초기 설정'
 about: '프로젝트나 기능의 초기 설정을 제안합니다.'
 title: '[INIT] '
 labels: ''
