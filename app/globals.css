@@ -1,0 +1,77 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme static {
+  --color-wedid-common-white: #ffffff;
+
+  --color-wedid-primary-25: #fef8f8;
+  --color-wedid-primary-50: #feecee;
+  --color-wedid-primary-100: #fcd6d9;
+  --color-wedid-primary-200: #f9b0b6;
+  --color-wedid-primary-300: #f58089;
+  --color-wedid-primary-400: #f04452;
+  --color-wedid-primary-500: #d33c48;
+  --color-wedid-primary-600: #b4333e;
+  --color-wedid-primary-700: #902931;
+  --color-wedid-primary-900: #350f12;
+
+  --color-wedid-secondary-25: #fffdf6;
+  --color-wedid-secondary-50: #fffaea;
+  --color-wedid-secondary-100: #fff3d0;
+  --color-wedid-secondary-200: #ffe8a5;
+  --color-wedid-secondary-300: #ffda6d;
+  --color-wedid-secondary-400: #ffc928;
+  --color-wedid-secondary-500: #e0b123;
+  --color-wedid-secondary-600: #bf971e;
+  --color-wedid-secondary-700: #997918;
+  --color-wedid-secondary-800: #6b5411;
+
+  --color-wedid-success-25: #f6fdf8;
+  --color-wedid-success-50: #e9faee;
+  --color-wedid-success-200: #a1e8ba;
+  --color-wedid-success-400: #20c95a;
+  --color-wedid-success-500: #1cb14f;
+  --color-wedid-success-600: #189744;
+  --color-wedid-success-700: #137936;
+
+  --color-wedid-gray-25: #f9f9fa;
+  --color-wedid-gray-50: #f1f1f4;
+  --color-wedid-gray-100: #e0e0e4;
+  --color-wedid-gray-200: #c4c4c8;
+  --color-wedid-gray-300: #a3a3aa;
+  --color-wedid-gray-400: #757680;
+  --color-wedid-gray-500: #5c5d68;
+  --color-wedid-gray-600: #474850;
+  --color-wedid-gray-700: #33343c;
+  --color-wedid-gray-800: #222328;
+  --color-wedid-gray-900: #111114;
+
+  --color-wedid-alpha-white-80: #ffffffcc;
+  --color-wedid-alpha-white-50: #ffffff80;
+  --color-wedid-alpha-white-20: #ffffff33;
+  --color-wedid-alpha-white-92: #ffffffeb;
+  --color-wedid-alpha-white-85: #ffffffd9;
+  --color-wedid-alpha-black-100: #000000;
+  --color-wedid-alpha-black-50: #00000080;
+
+  --color-wedid-orange-50: #fff1e7;
+  --color-wedid-orange-400: #ff8a3d;
+  --color-wedid-orange-700: #b4531a;
+
+  --color-wedid-danger-50: #fdf1f1;
+  --color-wedid-danger-500: #e05757;
+  --color-wedid-danger-700: #b23b3b;
+
+  --color-wedid-warning-50: #fbf1dd;
+  --color-wedid-warning-400: #e3a33b;
+
+  --color-wedid-kakao-yellow: #fee500;
+  --color-wedid-kakao-text: #191600;
+
+  --color-wedid-sand-200: #ede7de;
+
+  --color-wedid-illust-blush: #f3e6e0;
+  --color-wedid-illust-sage: #e6efea;
+  --color-wedid-illust-champagne: #f3ecdd;
+}
