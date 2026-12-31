@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { QueryProvider } from "@/providers/QueryProvider";
 import "./globals.css";
 
 const pretendard = localFont({
-  src: "../public/fonts/pretendardVariable.woff2",
+  src: "../../public/fonts/pretendardVariable.woff2",
   weight: "45 920",
   display: "swap",
 });
@@ -19,7 +20,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${pretendard.className} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col has-[[data-wedid-layout]]:m-0">
+        <QueryProvider>{children}</QueryProvider>
+      </body>
     </html>
   );
 }
