@@ -1,5 +1,5 @@
-import type { Won } from "@/src/types/money";
-import type { UserId } from "@/src/types/session";
+import type { Won } from "@/types/money";
+import type { UserId } from "@/types/session";
 
 export type PlanId = string;
 

@@ -1,4 +1,4 @@
-import type { UserId } from "@/src/types/session";
+import type { UserId } from "@/types/session";
 
 export type StageKind =
   | "budget-and-family-meeting"

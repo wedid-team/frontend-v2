@@ -2,16 +2,16 @@ import type {
   EstimateResult,
   SdmBudgetTier,
   SdmTierResult,
-} from "@/src/types/estimate";
-import type { RoadmapStage, RoadmapTask, StageKind } from "@/src/types/roadmap";
-import type { UserProfile } from "@/src/types/session";
+} from "@/types/estimate";
+import type { RoadmapStage, RoadmapTask, StageKind } from "@/types/roadmap";
+import type { UserProfile } from "@/types/session";
 import type {
   ActualContract,
   PlanVendorSlot,
   VendorSummary,
   VendorType,
-} from "@/src/types/vendor";
-import type { WeddingPlan } from "@/src/types/wedding-plan";
+} from "@/types/vendor";
+import type { WeddingPlan } from "@/types/wedding-plan";
 
 type MockPlanFixture = {
   detail: WeddingPlan;

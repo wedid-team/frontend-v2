@@ -1,6 +1,6 @@
-import type { Won, WonRange } from "@/src/types/money";
-import type { VendorId, VendorType } from "@/src/types/vendor";
-import type { WeddingConditions } from "@/src/types/wedding-plan";
+import type { Won, WonRange } from "@/types/money";
+import type { VendorId, VendorType } from "@/types/vendor";
+import type { WeddingConditions } from "@/types/wedding-plan";
 
 export type EstimateInput = {
   conditions: WeddingConditions;

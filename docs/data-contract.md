@@ -32,7 +32,7 @@ A는 첫 방문·계산·인증·초대·내 정보, B는 홈·로드맵·계약
 | 화면 안에서 사용하는 입력, 탭, 다이얼로그 상태 | React 로컬 상태 |
 
 - [공통 Axios 인스턴스](../src/api/api-client.ts)는 `apiClient`로 가져온다. 서버 주소와 인증 설정은 명세 확정 뒤 연결한다. 요청별 인증값이 필요해지면 공유 인스턴스의 기본값과 분리한다.
-- [QueryProvider](../src/providers/QueryProvider.tsx)는 [현재 루트 레이아웃](../app/layout.tsx)의 페이지 콘텐츠를 감싼다. 브라우저에서는 `QueryClient`를 재사용하고 서버 렌더링에서는 별도로 생성한다.
+- [QueryProvider](../src/providers/QueryProvider.tsx)는 [현재 루트 레이아웃](../src/app/layout.tsx)의 페이지 콘텐츠를 감싼다. 브라우저에서는 `QueryClient`를 재사용하고 서버 렌더링에서는 별도로 생성한다.
 - [queryKeys](../src/lib/query-keys.ts)는 세션·프로필·활성 계획, 계획 상세·예상 비용·로드맵·할 일·계약 슬롯, 업체 목록 키를 제공한다. `user(userId)`와 `plan(userId, planId)`는 범위 지정용 접두 키다. 활성 계획이 확인된 뒤 사용자 ID와 계획 ID로 계획 조회 키를 만든다.
 - 계획을 전환할 때 이전 계획 데이터를 새 계획의 임시 표시값으로 사용하지 않는다. 로그아웃·사용자 변경·접근권 상실 시 해당 사용자 또는 계획 키 범위의 데이터와 임시 상태를 정리한다. 자세한 변경 규약은 [이벤트 계약](./event-contract.md)을 따른다.
 - 개발·테스트에서 사용하는 공통 데이터와 조회 예시는 [Mock 사용 가이드](./mock-data.md)를 따른다.

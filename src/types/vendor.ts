@@ -1,5 +1,5 @@
-import type { Won, WonRange } from "@/src/types/money";
-import type { PlanId } from "@/src/types/wedding-plan";
+import type { Won, WonRange } from "@/types/money";
+import type { PlanId } from "@/types/wedding-plan";
 
 export type VendorId = string;
 export type VendorType = "venue" | "studio" | "dress" | "makeup";

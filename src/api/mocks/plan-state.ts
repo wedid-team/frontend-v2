@@ -1,7 +1,7 @@
 import type { QueryClient } from "@tanstack/react-query";
-import { mockScenarios, type MockScenario } from "@/src/api/mocks/fixtures";
-import type { UserId } from "@/src/types/session";
-import type { PlanId } from "@/src/types/wedding-plan";
+import { mockScenarios, type MockScenario } from "@/api/mocks/fixtures";
+import type { UserId } from "@/types/session";
+import type { PlanId } from "@/types/wedding-plan";
 
 export type MockPlan = NonNullable<(typeof mockScenarios)[MockScenario]["plan"]>;
 

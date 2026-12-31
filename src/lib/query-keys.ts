@@ -1,5 +1,5 @@
-import type { UserId } from "@/src/types/session";
-import type { PlanId } from "@/src/types/wedding-plan";
+import type { UserId } from "@/types/session";
+import type { PlanId } from "@/types/wedding-plan";
 
 const userKey = (userId: UserId) => ["user", userId] as const;
 const planKey = (userId: UserId, planId: PlanId) =>

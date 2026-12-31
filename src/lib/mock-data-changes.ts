@@ -1,16 +1,16 @@
 import type { QueryClient } from "@tanstack/react-query";
-import { mockVendors, type MockScenario } from "@/src/api/mocks/fixtures";
-import { getMockPlan, setMockPlan, type MockPlan } from "@/src/api/mocks/plan-state";
-import { createMockDataQueries } from "@/src/lib/mock-data-queries";
-import type { Won } from "@/src/types/money";
+import { mockVendors, type MockScenario } from "@/api/mocks/fixtures";
+import { getMockPlan, setMockPlan, type MockPlan } from "@/api/mocks/plan-state";
+import { createMockDataQueries } from "@/lib/mock-data-queries";
+import type { Won } from "@/types/money";
 import type {
   SaveActualContractInput,
   SelectVendorForContractInput,
   UpdatePlanSettingsInput,
-} from "@/src/types/plan-changes";
-import type { UserId } from "@/src/types/session";
-import type { PlanVendorSlot, VendorContractHandoff, VendorType } from "@/src/types/vendor";
-import type { PlanId } from "@/src/types/wedding-plan";
+} from "@/types/plan-changes";
+import type { UserId } from "@/types/session";
+import type { PlanVendorSlot, VendorContractHandoff, VendorType } from "@/types/vendor";
+import type { PlanId } from "@/types/wedding-plan";
 
 function checkAmount(amount: Won) {
   if (!Number.isSafeInteger(amount) || amount < 0) {

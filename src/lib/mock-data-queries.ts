@@ -5,11 +5,11 @@ import {
   mockSdmRecommendations,
   mockVendors,
   type MockScenario,
-} from "@/src/api/mocks/fixtures";
-import { getMockPlan, getMockProfile } from "@/src/api/mocks/plan-state";
-import { queryKeys } from "@/src/lib/query-keys";
-import type { Session, UserId } from "@/src/types/session";
-import type { ActivePlan, PlanId } from "@/src/types/wedding-plan";
+} from "@/api/mocks/fixtures";
+import { getMockPlan, getMockProfile } from "@/api/mocks/plan-state";
+import { queryKeys } from "@/lib/query-keys";
+import type { Session, UserId } from "@/types/session";
+import type { ActivePlan, PlanId } from "@/types/wedding-plan";
 
 export function createMockDataQueries(scenario: MockScenario) {
   if (process.env.NODE_ENV !== "development" && process.env.NODE_ENV !== "test") {

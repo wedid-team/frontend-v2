@@ -25,7 +25,7 @@
 | `previewEstimate()`, `sdmRecommendations()` | A 결과 화면과 B 스드메 단계에 쓰는 고정 예시. 입력을 받아 재계산하는 기능은 포함하지 않음 |
 
 ```ts
-import { createMockDataQueries } from "@/src/lib/mock-data-queries";
+import { createMockDataQueries } from "@/lib/mock-data-queries";
 
 const queries = createMockDataQueries("vendor-selected");
 const session = await queryClient.fetchQuery(queries.session());
@@ -46,7 +46,7 @@ Client Component에서는 옵션을 그대로 `useQuery`에 전달할 수 있다
 조회에 사용한 것과 같은 QueryClient·시나리오·사용자로 [createMockDataChanges](../src/lib/mock-data-changes.ts)를 만든다. Client Component에서는 기존 Provider의 `useQueryClient()`로 클라이언트를 얻고, 변경 함수는 화면 이벤트에서 직접 호출하거나 `useMutation`의 `mutationFn`으로 사용한다.
 
 ```ts
-import { createMockDataChanges } from "@/src/lib/mock-data-changes";
+import { createMockDataChanges } from "@/lib/mock-data-changes";
 
 const changes = createMockDataChanges("vendor-selected", queryClient, userId);
 await changes.updatePlanSettings({ planId, kind: "budget", amount: 28_000_000 });

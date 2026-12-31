@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { QueryProvider } from "@/src/providers/QueryProvider";
+import { QueryProvider } from "@/providers/QueryProvider";
 import "./globals.css";
 
 const pretendard = localFont({
-  src: "../public/fonts/pretendardVariable.woff2",
+  src: "../../public/fonts/pretendardVariable.woff2",
   weight: "45 920",
   display: "swap",
 });

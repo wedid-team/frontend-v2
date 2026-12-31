@@ -1,6 +1,6 @@
-import type { Won } from "@/src/types/money";
-import type { ContractCounterparty, VendorId, VendorType } from "@/src/types/vendor";
-import type { PlanId, WeddingConditions } from "@/src/types/wedding-plan";
+import type { Won } from "@/types/money";
+import type { ContractCounterparty, VendorId, VendorType } from "@/types/vendor";
+import type { PlanId, WeddingConditions } from "@/types/wedding-plan";
 
 export type UpdatePlanSettingsInput = { planId: PlanId } & (
   | { kind: "conditions"; conditions: Partial<WeddingConditions> }
