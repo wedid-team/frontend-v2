@@ -57,6 +57,19 @@ Button의 Default·Hover·Pressed와 Primary의 Disabled는 디자인 시스템�
 
 입력값·선택값은 HTML 속성과 이벤트로 전달한다. 검증 규칙과 오류 문구는 해당 Feature에서 정한다. [사용 예시](../src/app/dev/ui/FormControlsPreview.tsx)
 
+### 오버레이 및 피드백
+
+| 컴포넌트 | Props와 사용 기준 |
+| --- | --- |
+| [Drawer](../src/components/ui/Drawer.tsx) | `open`과 `onOpenChange`로 제어한다. `title`, 선택적인 `description`, `children`, `actions`로 조립한다. 데스크톱은 오른쪽 480px 흰 패널, 좌우 32px, `gray-900` 48% 딤을 쓴다. 콘텐츠가 길면 패널 안에서 본문과 하단 액션까지 스크롤한다. [예상 비용 결과](https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-3219) · [내 정보](https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-6156) |
+| [Toast](../src/components/ui/Toast.tsx) | `open`, `message`, `variant`(`success`, `error`, `info`)를 전달한다. 재시도처럼 필요한 경우 `action`에 `label`과 `onClick`을 전달한다. 화면마다 하단 여백이 달라 배치와 노출 종료 시점은 호출부가 정한다. [복사 완료](https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-5793) · [저장 실패](https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-3901) · [비교함 안내](https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-5706) |
+
+Drawer의 Escape와 닫기 버튼은 `onOpenChange(false)`로 요청한다. 미저장 내용 확인이 필요한 Feature는 `open`을 유지한 채 자체 확인 흐름을 처리한다. 하단 액션과 폼 제출도 호출부에서 상태를 제어한다.
+
+Toast는 페이지에 먼저 렌더링한 뒤 `open`과 메시지를 갱신한다. 성공·안내는 `status`, 실패는 `alert`로 알린다. 자동 종료 시간과 중복 처리 기준은 제품 정책 확인 후 적용한다. Drawer와 Toast는 [검증 예시](../src/app/dev/ui/OverlayFeedbackPreview.tsx)에서 조작할 수 있다.
+
+공통 Tabs는 보류한다. A의 조건 입력은 56px 분할 선택이고 C의 탐색·비교는 44px 유형 탐색이며, 같은 44px 사례도 배경과 간격이 다르다. [조건 분할 선택](https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-3219) · [비교 유형 탭](https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1407-98755)
+
 ## 공통 레이아웃 규격
 
 아래 값은 STEP 1에서 확인한 1440px 데스크톱 프레임 기준이다. 화면에 따라 달라지는 세로 여백과 컬럼 구성은 해당 화면의 근거를 적용한다. 구현과 페이지 조립 기준은 [공통 레이아웃 사용 규약](./layout.md)을 따른다.
