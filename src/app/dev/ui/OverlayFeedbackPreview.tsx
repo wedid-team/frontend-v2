@@ -7,6 +7,7 @@ import { Drawer } from "@/components/ui/Drawer";
 import { Field } from "@/components/ui/Field";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
+import { Toast, type ToastProps } from "@/components/ui/Toast";
 
 export function DrawerPreview() {
   const [open, setOpen] = useState(false);
@@ -41,6 +42,35 @@ export function DrawerPreview() {
           <Checkbox label="닫기 요청 보류" checked={holdClose} onChange={(event) => setHoldClose(event.currentTarget.checked)} />
         </div>
       </Drawer>
+    </>
+  );
+}
+
+const TOAST_MESSAGES = {
+  success: "작업을 완료했어요",
+  error: "저장하지 못했어요",
+  info: "다른 옵션을 선택할 수 있어요.",
+} satisfies Record<ToastProps["variant"], string>;
+
+export function ToastPreview() {
+  const [variant, setVariant] = useState<ToastProps["variant"] | null>(null);
+
+  return (
+    <>
+      <div className="flex flex-wrap gap-2">
+        <Button variant="secondary" onClick={() => setVariant("success")}>성공 표시</Button>
+        <Button variant="secondary" onClick={() => setVariant("error")}>실패 표시</Button>
+        <Button variant="secondary" onClick={() => setVariant("info")}>안내 표시</Button>
+        <Button variant="secondary" onClick={() => setVariant(null)} disabled={variant === null}>숨기기</Button>
+      </div>
+      <div className="mt-4 min-h-13">
+        <Toast
+          open={variant !== null}
+          message={variant ? TOAST_MESSAGES[variant] : ""}
+          variant={variant ?? "info"}
+          action={variant === "error" ? { label: "다시 시도", onClick: () => setVariant("success") } : undefined}
+        />
+      </div>
     </>
   );
 }

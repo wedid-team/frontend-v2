@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { FormControlsPreview } from "@/app/dev/ui/FormControlsPreview";
-import { DrawerPreview } from "@/app/dev/ui/OverlayFeedbackPreview";
+import { DrawerPreview, ToastPreview } from "@/app/dev/ui/OverlayFeedbackPreview";
 import { DialogPreview, IconButtonPreview } from "@/app/dev/ui/PreviewControls";
 import { ProfileMenu } from "@/components/layout/ProfileMenu";
 import { Badge, BudgetFitBadge } from "@/components/ui/Badge";
@@ -96,6 +96,10 @@ export default function UiPreviewPage() {
 
             <PreviewSection id="drawer" title="Drawer">
               <DrawerPreview />
+            </PreviewSection>
+
+            <PreviewSection id="toast" title="Toast">
+              <ToastPreview />
             </PreviewSection>
 
             <PreviewSection id="icon-button" title="IconButton">
