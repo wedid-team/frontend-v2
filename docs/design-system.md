@@ -70,6 +70,12 @@ Toast는 페이지에 먼저 렌더링한 뒤 `open`과 메시지를 갱신한�
 
 공통 Tabs는 보류한다. A의 조건 입력은 56px 분할 선택이고 C의 탐색·비교는 44px 유형 탐색이며, 같은 44px 사례도 배경과 간격이 다르다. [조건 분할 선택](https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-3219) · [비교 유형 탭](https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1407-98755)
 
+### 결혼 조건 입력
+
+- A의 첫 방문 설문은 지역·하객 수의 `Radio`와 날짜 선택 타일을 화면에서 조립한다. [WeddingDateField](../src/features/wedding-conditions/WeddingDateField.tsx)는 선택된 예식 시기의 날짜 또는 연·월 입력을, [BudgetInput](../src/features/wedding-conditions/BudgetInput.tsx)은 만 원 입력 문자열과 예산 미정을 관리하는 UI를 제공한다. 둘 다 `value`와 `onChange`로 제어한다. 일자 선택은 브라우저의 날짜 입력을 사용한다. [첫 질문](https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-2984) · [두 번째 질문](https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-3028)
+- A의 예상 비용 결과·내 정보와 B의 홈은 [WeddingConditionDrawer](../src/features/wedding-conditions/WeddingConditionDrawer.tsx)를 사용한다. `open`, `onOpenChange`, `submitLabel`과 [WeddingConditionForm](../src/features/wedding-conditions/WeddingConditionForm.tsx)의 `value`, `options`, `onChange`, `onSubmit`을 전달한다. 지역·하객·연·월 옵션에는 기존에 선택된 값의 라벨도 포함한다. `errors`로 입력·저장 오류를 표시하고, 저장 중에는 `disabled` 또는 `submitDisabled`를 적용한다. 닫기, 저장 성공·실패 처리는 호출부가 결정한다. [내 정보 Drawer](https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-6156) · [홈 진입점](https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-4774)
+- [초안 변환](../src/features/wedding-conditions/weddingConditionDraft.ts)의 `createWeddingConditionDraft`에 기존 조건과 예산을 넘기면 편집 초안을 만든다. `prepareWeddingConditionInput`이 제출 가능한 날짜와 안전한 원 단위 정수를 확인해 `EstimateInput`을 반환한다. 예식 시기 미입력과 `undecided`는 구분한다. 예산 문자열과 미정 체크는 초안에 유지하며, 원 단위 금액이 없는 제출값은 계약에 따라 `null`로 전달한다. [사용 예시](../src/app/dev/ui/WeddingConditionsPreview.tsx)
+
 ## 공통 레이아웃 규격
 
 아래 값은 STEP 1에서 확인한 1440px 데스크톱 프레임 기준이다. 화면에 따라 달라지는 세로 여백과 컬럼 구성은 해당 화면의 근거를 적용한다. 구현과 페이지 조립 기준은 [공통 레이아웃 사용 규약](./layout.md)을 따른다.
