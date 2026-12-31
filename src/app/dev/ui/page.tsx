@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { FormControlsPreview } from "@/app/dev/ui/FormControlsPreview";
 import { DrawerPreview, ToastPreview } from "@/app/dev/ui/OverlayFeedbackPreview";
 import { DialogPreview, IconButtonPreview } from "@/app/dev/ui/PreviewControls";
+import { SdmRecommendationPreview } from "@/app/dev/ui/SdmRecommendationPreview";
 import { WeddingConditionsPreview } from "@/app/dev/ui/WeddingConditionsPreview";
 import { ProfileMenu } from "@/components/layout/ProfileMenu";
 import { Badge, BudgetFitBadge } from "@/components/ui/Badge";
@@ -60,6 +61,10 @@ export default function UiPreviewPage() {
         <h1 className="m-0 mb-8 text-wedid-heading-32">공통 UI 검증</h1>
 
         <div className="flex flex-col gap-5">
+          <PreviewSection id="sdm-recommendation" title="스드메 예산대와 추천 조합">
+            <SdmRecommendationPreview />
+          </PreviewSection>
+
           <PreviewSection id="wedding-conditions" title="결혼 조건 입력">
             <WeddingConditionsPreview />
           </PreviewSection>
