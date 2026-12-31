@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { DialogPreview, IconButtonPreview } from "@/app/dev/ui/PreviewControls";
+import { ProfileMenu } from "@/components/layout/ProfileMenu";
 import { Badge, BudgetFitBadge } from "@/components/ui/Badge";
 import { Button, type ButtonProps } from "@/components/ui/Button";
 
@@ -89,6 +90,12 @@ export default function UiPreviewPage() {
 
             <PreviewSection id="icon-button" title="IconButton">
               <IconButtonPreview />
+            </PreviewSection>
+
+            <PreviewSection id="profile-menu" title="ProfileMenu">
+              <div className="flex justify-end">
+                <ProfileMenu profile={{ displayName: "김웨딧", partnerConnected: false }} />
+              </div>
             </PreviewSection>
           </div>
         </div>
