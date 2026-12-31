@@ -76,6 +76,12 @@ Toast는 페이지에 먼저 렌더링한 뒤 `open`과 메시지를 갱신한�
 - A의 예상 비용 결과·내 정보와 B의 홈은 [WeddingConditionDrawer](../src/features/wedding-conditions/WeddingConditionDrawer.tsx)를 사용한다. `open`, `onOpenChange`, `submitLabel`과 [WeddingConditionForm](../src/features/wedding-conditions/WeddingConditionForm.tsx)의 `value`, `options`, `onChange`, `onSubmit`을 전달한다. 지역·하객·연·월 옵션에는 기존에 선택된 값의 라벨도 포함한다. `errors`로 입력·저장 오류를 표시하고, 저장 중에는 `disabled` 또는 `submitDisabled`를 적용한다. 닫기, 저장 성공·실패 처리는 호출부가 결정한다. [내 정보 Drawer](https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-6156) · [홈 진입점](https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-4774)
 - [초안 변환](../src/features/wedding-conditions/weddingConditionDraft.ts)의 `createWeddingConditionDraft`에 기존 조건과 예산을 넘기면 편집 초안을 만든다. `prepareWeddingConditionInput`이 제출 가능한 날짜와 안전한 원 단위 정수를 확인해 `EstimateInput`을 반환한다. 예식 시기 미입력과 `undecided`는 구분한다. 예산 문자열과 미정 체크는 초안에 유지하며, 원 단위 금액이 없는 제출값은 계약에 따라 `null`로 전달한다. [사용 예시](../src/app/dev/ui/WeddingConditionsPreview.tsx)
 
+### 스드메 예산대와 추천 조합
+
+- 공개 경로 `@/features/sdm-recommendation`의 [SdmRecommendation](../src/features/sdm-recommendation/SdmRecommendation.tsx)에 `tiers`, `results`, `selectedTierId`, `onTierChange`를 전달한다. A 예상 비용 결과는 `variant="estimate"`, B 계약 단계는 `variant="roadmap"`을 사용한다. 결과는 선택된 예산대 ID로 찾으며, 예상 범위는 `estimatedRange`에서 읽는다. [A 디자인](https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-3366) · [B 디자인](https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-4355)
+- [SdmBudgetSelector](../src/features/sdm-recommendation/SdmBudgetSelector.tsx)의 `recommendedTierId`와 `artworkByTier`는 호출부가 제공한다. [SdmCombinationCard](../src/features/sdm-recommendation/SdmCombinationCard.tsx)는 `combination`, `expanded`, `onExpandedChange`, 선택적인 `priceNote`를 받는다. 섹션 단위로 조립할 때는 현재 결과의 배열 순서에 맞춰 `expandedCombinationIndexes`와 `onCombinationExpandedChange`를 관리한다.
+- 금액과 조합의 조회는 각 Feature에서 연결한다. 선택 이벤트는 예상 비용과 추천을 표시할 예산대를 전달한다. 실제 계약 금액과 로드맵 진행은 해당 Feature의 변경 계약을 따른다. 가격이 `null`인 경우, 조회 결과에 조합이 없는 경우, 결과 자체가 없는 경우를 구분해 표시한다. [A·B 검증 예시](../src/app/dev/ui/SdmRecommendationPreview.tsx)
+
 ## 공통 레이아웃 규격
 
 아래 값은 STEP 1에서 확인한 1440px 데스크톱 프레임 기준이다. 화면에 따라 달라지는 세로 여백과 컬럼 구성은 해당 화면의 근거를 적용한다. 구현과 페이지 조립 기준은 [공통 레이아웃 사용 규약](./layout.md)을 따른다.
