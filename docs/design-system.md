@@ -47,6 +47,16 @@ Figma 팔레트의 63개 스와치에서 중복 흰색을 합친 고유 색상 6
 
 Button의 Default·Hover·Pressed와 Primary의 Disabled는 디자인 시스템에 명시되어 있다. 키보드 `focus-visible` 표시와 IconButton의 일반 토글·Disabled 표시는 기존 코드의 동작 기준이다. `/dev/ui`에서 렌더링과 상태를 확인할 수 있다. [검증 페이지](../src/app/dev/ui/page.tsx)
 
+### 입력 및 선택
+
+| 컴포넌트 | 사용 기준 |
+| --- | --- |
+| [Input](../src/components/ui/Input.tsx) · [Field](../src/components/ui/Field.tsx) | 56px 텍스트 입력은 `Input`을 사용한다. `Field`는 고유한 `id`, `label`, 선택적인 `description`·`error`를 받아 입력에 전달할 접근성 속성을 제공한다. [텍스트 입력](https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-9203) · [오류 도움말](https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1407-94650) |
+| [Select](../src/components/ui/Select.tsx) | `<option>`을 전달한다. 기본 높이는 56px, `size="compact"`는 44px이다. 펼친 옵션 목록은 브라우저 기본 UI를 사용한다. [기본 선택](https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-9174) · [컴팩트 선택](https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-9180) |
+| [Checkbox](../src/components/ui/Checkbox.tsx) · [Radio](../src/components/ui/Radio.tsx) | Checkbox는 24px 원형 표시를 사용한다. 라벨이 화면에 별도로 배치되면 `aria-labelledby` 또는 `aria-label`을 지정한다. 같은 Radio 그룹은 `name`을 공유하고 각 `value`를 다르게 지정한다. [로드맵 체크](https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-9222) · [라디오 옵션](https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1407-93333) |
+
+입력값·선택값은 HTML 속성과 이벤트로 전달한다. 검증 규칙과 오류 문구는 해당 Feature에서 정한다. [사용 예시](../src/app/dev/ui/FormControlsPreview.tsx)
+
 ## 공통 레이아웃 규격
 
 아래 값은 STEP 1에서 확인한 1440px 데스크톱 프레임 기준이다. 화면에 따라 달라지는 세로 여백과 컬럼 구성은 해당 화면의 근거를 적용한다. 구현과 페이지 조립 기준은 [공통 레이아웃 사용 규약](./layout.md)을 따른다.
