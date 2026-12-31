@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { cn } from "@/utils/cn";
 
 const ICON_FILES = {
   "ui/alert": "ui/alert.svg",
@@ -49,17 +50,35 @@ const ICON_FILES = {
 
 export type IconName = keyof typeof ICON_FILES;
 
-interface IconProps {
-  name: IconName;
+interface IconAppearance {
   size?: number;
   alt?: string;
   className?: string;
 }
 
-export function Icon({ name, size = 24, alt = "", className }: IconProps) {
+type IconProps = IconAppearance & (
+  | { name: IconName; monochrome?: false }
+  | { name: Extract<IconName, `ui/${string}`>; monochrome: true }
+);
+
+export function Icon({ name, size = 24, alt = "", className, monochrome }: IconProps) {
+  const src = `/icons/${ICON_FILES[name]}`;
+
+  if (monochrome) {
+    return (
+      <span
+        role={alt ? "img" : undefined}
+        aria-label={alt || undefined}
+        aria-hidden={alt ? undefined : true}
+        className={cn("inline-block shrink-0 bg-current mask-contain mask-center mask-no-repeat", className)}
+        style={{ width: size, height: size, maskImage: `url("${src}")` }}
+      />
+    );
+  }
+
   return (
     <Image
-      src={`/icons/${ICON_FILES[name]}`}
+      src={src}
       width={size}
       height={size}
       alt={alt}

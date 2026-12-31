@@ -9,6 +9,7 @@
 | `(public)` | 공개 메인과 이용약관·개인정보처리방침 |
 | `(flow)` | 비용 계산·계산 결과와 초대 합류. 각 흐름은 자체 화면 상태를 관리 |
 | `(app)` | 홈·로드맵·예산·업체 탐색·내 정보 |
+| `dev/` | `/dev/ui` 검증 페이지. 개발 환경에서만 접근 가능 |
 
 괄호로 감싼 그룹명은 URL에 포함되지 않는다.
 
@@ -29,6 +30,7 @@
 | `/vendors/[type]` | `(app)` | C | [업체 목록][vendor-list] |
 | `/vendors/[type]/[vendorId]` | `(app)` | C | [업체 상세][vendor-detail] |
 | `/vendors/[type]/compare` | `(app)` | C | [업체 비교][vendor-compare] |
+| `/dev/ui` | `dev/` | 공통 | [공통 UI 검증](../src/app/dev/ui/page.tsx) |
 
 질문의 다음·이전, 로그인 팝업, 계획 선택, Drawer, 리스트·격자 전환, 필터·탭, 저장 실패·완료 등은 관련 페이지에서 처리한다. `/estimate`와 `/estimate/result`, 목록·상세·비교는 각각 독립 진입점으로 사용한다.
 
@@ -47,7 +49,7 @@
 
 ## 페이지와 Feature의 책임
 
-- `page.tsx` 및 세그먼트 레이아웃은 URL 파라미터 검증과 Feature 조립을 담당한다. 이번 단계는 진입점을 제공하며, 기존 `/` 화면을 보존한다.
+- `page.tsx` 및 세그먼트 레이아웃은 URL 파라미터 검증과 Feature 조립을 담당한다. 이번 단계는 진입점을 제공하며, 기존 `/`와 `/dev/ui`의 화면을 보존한다.
 - 화면·입력 상태·데이터 조회와 변경 로직은 구현 시점에 담당 `src/features/{feature}/`에 배치한다. 서버 데이터를 전달하는 규약은 [데이터 계약](./data-contract.md)을 따른다.
 - Route Group 이름은 권한을 결정하지 않는다. 로그인 여부나 계획 권한에 따른 접근 정책은 인증과 함께 적용한다.
 

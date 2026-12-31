@@ -1,0 +1,83 @@
+# Wedid 디자인 시스템 사용 가이드
+
+페이지에서는 공통 UI를 조합한다. 새 스타일이 필요하면 먼저 [전역 토큰](../src/app/globals.css), [공통 UI](../src/components/ui), [등록 SVG](../public/icons)를 확인한다. 기존 역할과 값이 같은 토큰·컴포넌트·에셋을 페이지에 복제하지 않는다. 레이아웃의 너비와 배치처럼 사용하는 곳에서 결정하는 값은 `className`으로 전달하고, 공통 스타일을 변경해야 할 때는 Figma 노드와 적용 범위를 함께 검토한다.
+
+## 컬러
+
+Figma 팔레트의 63개 스와치에서 중복 흰색을 합친 고유 색상 60개가 현재 CSS 토큰과 일치한다. 반투명 값은 Figma의 불투명도를 CSS 8자리 HEX로 변환한 값이다. `bg-wedid-*`, `text-wedid-*`, `border-wedid-*`를 필요한 속성에 사용한다. [Figma 컬러][figma-colors]
+
+| 용도 | 사용 기준 |
+| --- | --- |
+| 주요 액션 | Button에서 `primary-400` 기본, `primary-500` Hover, `primary-600` Pressed를 제공한다. 페이지에서는 버튼 변형을 선택한다. |
+| 화면·텍스트·테두리 | 흰 표면은 `common-white`, 중립 배경과 텍스트·경계선은 Figma에 지정된 `gray-*` 단계로 배치한다. |
+| 상태와 서비스 색 | 예산 상태는 `BudgetFitBadge`를 사용한다. `success`, `secondary`, `danger`, `warning`, `kakao` 계열은 해당 노드의 의미와 지정 색상을 따른다. |
+| 투명 레이어 | 사진 위 배지는 `alpha-white-92`, Dialog 배경의 가림막은 `alpha-black-50`을 사용한다. |
+
+## 타이포그래피
+
+루트 [레이아웃](../src/app/layout.tsx)이 로컬 Pretendard Variable을 `next/font/local`로 적용한다. 아래 13개 `text-wedid-*` 유틸은 Figma 견본의 크기·굵기·행간·자간과 일치한다. 색상은 별도 `text-wedid-{color}` 유틸로 지정하고 [cn()](../src/utils/cn.ts)으로 결합한다. Landing과 Doc 전용 스타일은 해당 Feature가 관리한다. [Figma 타이포그래피][figma-type]
+
+| `text-wedid-` 뒤 이름 | 크기 / 행간 | 굵기 | 자간 |
+| --- | --- | --- | --- |
+| `heading-32` | 32 / 44px | 600 | −2% |
+| `heading-24` | 24 / 34px | 500 | −1.5% |
+| `title-20` | 20 / 30px | 600 | −1% |
+| `title-17` | 17 / 26px | 600 | −0.5% |
+| `title-16` | 16 / 24px | 600 | −0.2px |
+| `body-15` | 15 / 24px | 400 | −0.2% |
+| `body-14` | 14 / 22px | 400 | −0.2% |
+| `button-20` | 20 / 24px | 600 | −0.3% |
+| `button-16` | 16 / 24px | 500 | −0.3% |
+| `label-14` | 14 / 20px | 500 | −0.2% |
+| `label-14-strong` | 14 / 20px | 600 | −0.2px |
+| `caption-13` | 13 / 20px | 400 | 0% |
+| `caption-12` | 12 / 18px | 400 | 0% |
+
+`Small` 버튼과 24px Badge의 12 / 16px·500, Pill 버튼의 16 / 20px·600은 해당 컴포넌트 전용 규격이다. 해당 구현에만 행간·굵기 차이를 반영한다. 일반 본문과 제목에서는 표의 유틸을 사용한다. [Figma Button][figma-button] · [Figma Badge][figma-badge]
+
+## 공통 UI
+
+| 컴포넌트 | 사용 기준 |
+| --- | --- |
+| [Icon](../src/components/ui/Icon.tsx) | 등록된 `name`과 필요한 `size`를 지정한다. 글자와 같은 색이 필요한 `ui/*` 아이콘은 `monochrome`을 사용한다. 주변 텍스트나 버튼이 이미 이름을 제공하면 아이콘은 장식으로 둔다. |
+| [Button](../src/components/ui/Button.tsx) | 기본 액션은 `primary`, 같은 높이의 보조 액션은 `secondary-large`, 소형 액션은 용도에 맞는 기존 변형을 사용한다. Figma 예시 높이는 Primary·Secondary Large 56px, Secondary·Secondary Icon·Pill·Ghost Icon 44px, Small 28px, Chip 36px다. 큰 두 변형의 아이콘 간격은 8px이다. `w-83`은 332px 샘플 기본값이며 배치에서 `className`으로 너비를 조정할 수 있다. `href`는 이동, `disabled`는 버튼 액션에서 사용한다. [Figma Button][figma-button] |
+| [IconButton](../src/components/ui/IconButton.tsx) | 아이콘 단독 액션에 `label`을 제공한다. 짝꿍 초대 닫기는 `surface` 기본 크기 36px와 아이콘 18px를 사용한다. 사진 저장 예시에서 확인한 작은 규격은 34px와 아이콘 18px다. 토글은 `aria-pressed`로 상태를 전달한다. [Figma 초대 팝업][figma-invite] · [Figma 사진 저장][figma-photo] |
+| [Dialog](../src/components/ui/Dialog.tsx) | `open`과 `onOpenChange`로 제어하고, 제목과 설명, 일러스트, 액션을 조립한다. 확인 팝업은 데스크톱에서 너비 440px, 반경 32px, 좌우 28px 여백, 액션 간격 12px다. 설명은 기본 384px 범위를 쓰며 완료 취소처럼 360px로 제한된 디자인은 `className="[--dialog-description-width:360px]"`로 지정한다. 그림자는 CSS box-shadow 기준 `0 24px 48px`와 `#17211c2e`를 쓴다. [Figma 확인 팝업][figma-dialog] |
+| [Badge·BudgetFitBadge](../src/components/ui/Badge.tsx) | 추천 표시에는 24px `Badge`, 예산 적합도에는 36px `BudgetFitBadge`를 사용한다. `neutral`은 Figma와 같이 아이콘을 표시하지 않는다. 내용에 따라 너비가 달라진다. [Figma Badge][figma-badge] · [Figma 예산 상태][figma-budget] |
+
+Button의 Default·Hover·Pressed와 Primary의 Disabled는 디자인 시스템에 명시되어 있다. 키보드 `focus-visible` 표시와 IconButton의 일반 토글·Disabled 표시는 기존 코드의 동작 기준이다. `/dev/ui`에서 렌더링과 상태를 확인할 수 있다. [검증 페이지](../src/app/dev/ui/page.tsx)
+
+## 공통 레이아웃 규격
+
+아래 값은 STEP 1에서 확인한 1440px 데스크톱 프레임 기준이다. 화면에 따라 달라지는 세로 여백과 컬럼 구성은 해당 화면의 근거를 적용한다.
+
+| 영역 | 확인된 규격 |
+| --- | --- |
+| Sidebar | 너비 232px. 홈의 사이드바는 상단 24px, 좌우 16px 패딩, 그룹 간격 24px, 탐색 항목 간격 4px. 흰 표면과 `gray-100` 경계선. [홈][figma-home] |
+| TopBar | Sidebar 옆 영역 1208px에서 높이 64px, 좌우 패딩 32px. 홈 예시의 두 컨트롤은 높이 44px, 위 여백 10px, 반경 12px, `gray-100` 경계선과 `0 2px 8px rgba(18, 26, 23, 0.06)` 그림자. [홈 TopBar][figma-topbar] |
+| 콘텐츠 영역 | Sidebar 오른쪽 영역에서 좌우 32px를 사용해 폭 1144px. 탐색의 Content 프레임은 `x=264`, `y=88`이며 상단 카드가 더 위로 배치되는 예시가 있다. 홈·내 정보 본문은 Hero 이후 32px 간격으로 시작한다. [예식장 목록][figma-venue] · [스튜디오 목록][figma-studio] · [홈][figma-home] · [내 정보][figma-account] |
+| 컬럼과 목록 | 로드맵 본문 `768 + 16 + 360px`, 컬럼 안 카드 간격 20px. 내 정보 상단은 `562 + 20 + 562px`. 업체 목록의 대표 행은 높이 168px, 같은 그룹의 행 간격은 12px. [로드맵][figma-roadmap] · [내 정보][figma-account] · [예식장 목록][figma-venue] |
+| 카드와 그림자 | 로드맵 진행 리스트는 반경 16px, 패딩 32px, 내부 간격 20px. 홈 일정·업체 목록·내 정보 카드도 대표 반경 16px. 예식장 필터 카드는 별도 `0 4px 16px rgba(23, 15, 18, 0.06)` 그림자를 쓴다. [로드맵][figma-roadmap] · [홈][figma-home] · [예식장 필터][figma-filter] · [내 정보][figma-account] |
+
+## 미확정 디자인 정책
+
+- 모바일·태블릿 분기, Sidebar 접힘, 넓은 화면에서의 콘텐츠 최대 너비는 미확정이다. 현재 데스크톱 대표 노드 기준으로 Sidebar와 TopBar는 문서와 함께 스크롤한다.
+- IconButton의 44px `lg`와 일반 `ghost`·토글·Disabled의 제품별 적용 범위는 확인이 필요하다. 사진 저장의 On은 `danger-500` 배경과 흰 채움 하트가 있는 별도 사례이며 현재 일반 `aria-pressed` 스타일의 기준으로 적용하지 않는다.
+- Button의 Primary 외 Disabled 스타일, 컴포넌트별 Figma Focus 시각 규격, `selected` 유지가 필요한 각 컨트롤의 표현은 확정 후 해당 변형에 반영한다.
+- Radius·그림자·간격 값은 현재 확인한 컴포넌트와 화면에 적용한다. 화면별 차이와 공통 토큰에 필요한 범위는 레이아웃 설계 시 확인한다.
+
+[figma-colors]: https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1407-91455
+[figma-type]: https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1407-91723
+[figma-button]: https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1407-92164
+[figma-badge]: https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1407-92254
+[figma-budget]: https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1407-92263
+[figma-invite]: https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1439-108555
+[figma-photo]: https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=677-17873
+[figma-dialog]: https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1407-93698
+[figma-home]: https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-4760
+[figma-topbar]: https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-4765
+[figma-venue]: https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-5558
+[figma-studio]: https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-6191
+[figma-account]: https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-6094
+[figma-roadmap]: https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-3671
+[figma-filter]: https://www.figma.com/design/4uJLQ7PqAXgVzzWLmDRV8g/WEDID?node-id=1626-5572
