@@ -74,6 +74,8 @@ frontend-v2/
 
 ## Development Workflow
 
+담당 라우트, 공통 컴포넌트의 import 경로, Mock 사용법과 검증 순서는 [팀원용 개발 가이드](docs/development-guide.md)에서 확인합니다.
+
 1. Issue를 생성하고 작업 범위를 정의합니다.
 2. 작업 브랜치를 생성합니다.
 3. 할당된 feature 내부에서 기능을 구현합니다.
