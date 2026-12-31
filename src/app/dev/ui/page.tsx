@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { FormControlsPreview } from "@/app/dev/ui/FormControlsPreview";
 import { DialogPreview, IconButtonPreview } from "@/app/dev/ui/PreviewControls";
 import { ProfileMenu } from "@/components/layout/ProfileMenu";
 import { Badge, BudgetFitBadge } from "@/components/ui/Badge";
@@ -57,6 +58,10 @@ export default function UiPreviewPage() {
         <h1 className="m-0 mb-8 text-wedid-heading-32">공통 UI 검증</h1>
 
         <div className="flex flex-col gap-5">
+          <PreviewSection id="form-controls" title="입력 및 선택">
+            <FormControlsPreview />
+          </PreviewSection>
+
           <PreviewSection id="button" title="Button">
             <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
               {BUTTON_SAMPLES.map(({ title, props }) => (
