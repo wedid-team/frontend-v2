@@ -41,6 +41,8 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 
 ## Wedid Development Rules
 
+- 작업 전 [팀원용 개발 가이드](docs/development-guide.md)와 작업에 해당하는 설계 문서를 확인한다.
+
 ### Project Structure
 - `src/app/`: 라우팅, 레이아웃 및 페이지 조립.
 - `src/features/{feature}/`: 기능별 컴포넌트, 훅, API, Store, 타입, 유틸.
